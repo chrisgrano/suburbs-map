@@ -87,3 +87,10 @@ dt{color:var(--bronze);font-size:10px;letter-spacing:.16em}
 .contact .tel:hover,.contact .tel:focus-visible{color:var(--gold)}
 .contact .ways span{color:#B9B1A3}
 footer{color:var(--muted)}
+
+/* town list: two-column grid with no visible scroll bar; a soft fade hints there's more below */
+.rows.towns{columns:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:22px;overflow-x:hidden;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent);padding-bottom:28px}
+.rows.towns::-webkit-scrollbar{display:none}
+@media (max-width:820px){.rows.towns{grid-template-columns:1fr}}
+.price b,.row .val,.range{font-variant-numeric:lining-nums tabular-nums}
