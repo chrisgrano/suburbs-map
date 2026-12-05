@@ -1,0 +1,89 @@
+/* ---- Chris Grano Home Specialists theme (charcoal + gold, magazine serif) ---- */
+:host{
+  --ink:#1E2A33;        /* CGHS charcoal */
+  --slate:#33414C;
+  --blue:#8A6A35;       /* used for focus rings and accents: CGHS deep gold */
+  --blue-soft:#F3EDE2;
+  --red:#8A6A35;        /* selected town / accents */
+  --bronze:#8A6A35;     /* eyebrows and labels */
+  --gold:#C9A96E;
+  --paper:#F7F4EF;
+  --card:#ffffff;
+  --line:#EEE8DE;
+  --muted:#5B6670;
+  --lake:#DCE4E8;
+  --land:#FBF9F5;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --ui:Montserrat,"Helvetica Neue",Arial,sans-serif;
+  --body:"Open Sans","Helvetica Neue",Arial,sans-serif;
+}
+:host{background:var(--paper);color:var(--slate)}
+.wrap{max-width:1320px;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* serif headings, Montserrat for small caps and controls */
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.005em;color:var(--ink)}
+.phead h2{font-size:clamp(32px,4.6vw,46px);font-weight:600;line-height:1.05}
+.card h2{font-size:clamp(30px,4.4vw,42px);font-weight:600;line-height:1.05}
+.card h2 a{color:inherit;text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .3s ease}
+.card h2 a:hover{background-size:100% 1px}
+.notes>h2,.contact h2{font-size:30px;font-weight:600}
+.note h3{font-family:var(--display);font-size:21px;font-weight:600}
+.eyebrow,.tab,.backlink,.mapback,.plist h3,dt,.pager button,.row .val,.range b,.price span,.legend,.maphint{font-family:var(--ui)}
+.eyebrow{color:var(--bronze);font-size:11.5px;letter-spacing:.2em}
+.plist h3{font-size:11px;letter-spacing:.18em}
+dt{color:var(--bronze);font-size:10px;letter-spacing:.16em}
+.price b{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.8vw,36px)}
+.row .val{font-weight:600;font-size:13px}
+.row .nm{font-family:var(--body)}
+
+/* tabs */
+.tabsbar{background:rgba(247,244,239,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.tab{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid #D6CEC0;background:transparent;color:var(--ink);padding:9px 18px;transition:all .25s ease}
+.tab:hover{border-color:var(--gold);color:var(--bronze)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* map: one charcoal map, the open region turns gold (same logic as the SHCL blue map) */
+.mapbox{border-radius:18px;border-color:#E4DCCD;background:var(--land);box-shadow:0 40px 80px -48px rgba(30,42,51,.55)}
+#map .reg{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.975);transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 0 2.5px #FBF9F5) drop-shadow(0 0 2.5px #FBF9F5) drop-shadow(0 0 2.5px #FBF9F5)}
+#map:not(.zoomed) .reg:hover{transform:scale(1.03);filter:drop-shadow(0 0 2px #FBF9F5) drop-shadow(0 0 2px #FBF9F5) drop-shadow(0 6px 10px rgba(30,42,51,.4))}
+#map .reg.active{transform:scale(1)}
+#map .town{fill:#33414C!important;stroke:rgba(251,249,245,.35)!important;stroke-width:.6!important;fill-opacity:1}
+#map:not(.zoomed) .reg:hover .town{fill:#46555F!important;fill-opacity:1!important}
+#map .reg.active .town{fill:#B08E55!important}
+#map.zoomed .reg.active .town:hover{fill:#C9A96E!important;fill-opacity:1!important}
+#map .town.sel,#map.zoomed .reg.active .town.sel{fill:#1E2A33!important}
+#map .tlabel{stroke:#1E2A33!important}
+#map .tlabel.sel{stroke:#000!important}
+#map .chi{fill:#ECE6DA}
+#map .county{stroke:#E1D9CB}
+#map .ctx.lake{fill:#7E8F98}
+/* towns without a chrisgrano.com guide: shown for context, not clickable */
+#map.zoomed .reg.active .town.noguide,#map.zoomed .reg.active .town.noguide:hover{fill:#D9D1C3!important;cursor:default}
+#map .tlabel.noguide{fill:#5B6670!important;stroke:#FBF9F5!important;font-weight:500}
+.row .dot{background:#33414C!important}
+.row.on .dot{background:var(--gold)!important}
+.row.on{box-shadow:inset 3px 0 0 var(--gold)}
+.rows.towns{border-radius:14px;border-color:#E4DCCD}
+.rows.towns .row:hover,.rows.towns .row.on{background:var(--paper)}
+.legend .k-hw{border-top-color:#C9A96E}
+
+/* detail card */
+.card{border-radius:18px;border-color:#E4DCCD;box-shadow:0 30px 60px -42px rgba(30,42,51,.45)}
+.photo{border-radius:18px 18px 0 0;background:var(--blue-soft)}
+.range{background:var(--paper);color:var(--ink)}
+.hint{border-color:#D6CEC0;background:#fff}
+.guidecta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:13px 24px;border-radius:999px;background:var(--gold);color:var(--ink);font-family:var(--ui);font-weight:600;font-size:13.5px;letter-spacing:.02em;text-decoration:none;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.guidecta:hover{background:#D8BC86;transform:translateY(-1px);box-shadow:0 12px 24px -14px rgba(138,106,53,.8)}
+.guidecta span{transition:transform .25s ease}
+.guidecta:hover span{transform:translateX(3px)}
+
+/* notes + contact */
+.note{border-top:0;position:relative;padding-top:18px}
+.note::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:var(--gold)}
+.contact{border-radius:20px;background:radial-gradient(600px 300px at 100% 100%,rgba(201,169,110,.28),rgba(201,169,110,0) 60%),#1E2A33;box-shadow:0 40px 80px -40px rgba(30,42,51,.7)}
+.contact p{color:#D6CEC0}
+.contact .ways{font-family:var(--ui)}
+.contact .tel:hover,.contact .tel:focus-visible{color:var(--gold)}
+.contact .ways span{color:#B9B1A3}
+footer{color:var(--muted)}

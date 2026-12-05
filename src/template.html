@@ -1,0 +1,36 @@
+<div class="tabsbar"><div class="wrap"><div class="tabs" id="tabs" role="tablist" aria-label="Regions"></div></div></div>
+
+<main class="wrap">
+  <section class="explore">
+    <div class="phead" id="phead"></div>
+    <div class="mapbox">
+      <svg id="map" role="img" aria-label="Map of the Chicago suburbs by region"></svg>
+      <button class="mapback" id="mapback" hidden>&larr; All regions</button>
+      <p class="maphint" id="maphint"></p>
+      <div class="zoomctl" id="zoomctl" hidden><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button></div>
+      <ul class="legend" id="legend"><li class="zonly"><i class="k-hw"></i>Major highway</li><li class="zonly"><i class="k-rail"></i>Metra line</li></ul>
+    </div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <section class="notes">
+    <h2>Four things newcomers ask about</h2>
+    <div class="notegrid">
+      <div class="note"><h3>Property taxes</h3><p>Illinois taxes are high and they change at every town and school district line. Yearly bills commonly run 2 to 3 percent of a home's value, and more in parts of south Cook County. Compare the actual tax bill on each house, not only the price.</p></div>
+      <div class="note"><h3>How school districts work</h3><p>Many towns have one district for kindergarten through 8th grade and a separate high school district. One town can feed several high schools, so check the exact address before you fall for a house.</p></div>
+      <div class="note"><h3>The train decides the commute</h3><p>Metra runs spoke lines into downtown. Towns with a station, and express trains in particular, hold their value for commuters. Towns without one trade a longer drive for more house.</p></div>
+      <div class="note"><h3>Old charm or new build</h3><p>Close-in towns were mostly built before 1960 and have walkable centers and smaller lots. Farther out, homes are newer and larger with bigger yards, and daily life is by car.</p></div>
+    </div>
+    <div class="contact">
+      <div><h2>{{contactTitle}}</h2><p>{{contactText}}</p></div>
+      <div class="ways"><a class="tel" href="tel:{{tel}}">{{telLabel}}</a><span>{{telSub}}</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><strong>About the numbers.</strong> "Typical house" is an approximate median sale price for a single-family home, rounded. Figures without a label draw on 2025 and 2026 numbers published by Midwest Real Estate Data (via Chicago magazine), MRED InfoSparks summaries, Redfin and local brokerages. Figures marked "estimate" are our own approximations and have not been checked against sales data. Ranges show where most sales fall and leave out the extremes. Prices move monthly and vary by neighborhood and school boundary, so ask for current MLS numbers before making decisions. Train times are approximate rush-hour rides to downtown Chicago.</p>
+  <p>Highways, Metra lines and airports are drawn for orientation; Metra routes come from Metra's published schedule data. Blank areas between towns are forest preserves and other land outside town limits. Photos marked with a credit come from Wikimedia Commons under free licenses or the public domain; some towns have no photo yet. Map shapes start from U.S. Census Bureau municipal boundaries and are filled in to cover nearby unincorporated pockets, so they are approximate and are not legal boundaries. School assignments depend on the exact address and are set by each district. Chris Grano Home Specialists, Keller Williams Infinity, Naperville, Illinois. Each Keller Williams office is independently owned and operated. Equal Housing Opportunity.</p>
+</footer>

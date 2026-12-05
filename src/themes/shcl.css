@@ -1,0 +1,24 @@
+/* ---- Sweet Home Chicagoland site theme (navy + sky), wider layout ---- */
+/* blue map */#map .reg{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.975);transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 0 2.5px #fff) drop-shadow(0 0 2.5px #fff) drop-shadow(0 0 2.5px #fff)}#map:not(.zoomed) .reg:hover{transform:scale(1.03);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 6px 10px rgba(19,35,63,.4))}#map .reg.active{transform:scale(1)}#map .town{fill:#1C7FAE!important;stroke:rgba(255,255,255,.3)!important;stroke-width:.6!important;fill-opacity:1}#map:not(.zoomed) .reg:hover .town{fill:#2D95CC!important;fill-opacity:1!important}#map .reg.active .town{fill:#41B6E6!important}#map.zoomed .reg.active .town:hover{fill:#7DD3F5!important;fill-opacity:1!important}#map .town.sel,#map.zoomed .reg.active .town.sel{fill:#C8102E!important}#map .tlabel{stroke:#13233F!important}#map .tlabel.sel{stroke:#8E0B20!important}.row .dot{background:#1C7FAE!important}.row.on .dot{background:#41B6E6!important}
+
+.wrap{max-width:1380px;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+h1,h2,h3{letter-spacing:-.03em}
+h1{font-weight:800}
+.eyebrow{color:var(--red);letter-spacing:.16em}
+.tabsbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tab{border-radius:999px;border:1px solid var(--line);background:#fff;padding:8px 16px;transition:all .2s ease}
+.tab:hover{border-color:var(--blue);box-shadow:0 6px 14px -10px rgba(28,127,174,.6)}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,#1c4f7a,#0c1830);border-color:transparent;color:#fff;box-shadow:0 8px 18px -10px rgba(12,24,48,.7)}
+.mapbox{border-radius:24px;border-color:var(--line);box-shadow:0 40px 80px -45px rgba(19,35,63,.55)}
+.mapback,.zoomctl button{box-shadow:0 8px 18px -10px rgba(19,35,63,.5)}
+.rows.towns{border-radius:16px}
+.row{border-radius:10px;transition:background .2s}
+.row:hover{background:var(--paper)}
+.card{border-radius:22px;box-shadow:0 30px 60px -40px rgba(19,35,63,.45)}
+.photo{border-radius:22px 22px 0 0}
+.hint{border-radius:16px;border-color:#bfe6f6;background:var(--paper)}
+.note{border-top:0;position:relative;padding-top:18px}
+.note::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,#c8102e,#41b6e6)}
+.contact{border-radius:28px;background:radial-gradient(600px 300px at 100% 100%,rgba(200,16,46,.4),rgba(200,16,46,0) 60%),radial-gradient(600px 300px at 0% 0%,rgba(65,182,230,.3),rgba(65,182,230,0) 60%),#0c1830;box-shadow:0 40px 80px -40px rgba(12,24,48,.7)}
+.contact a{color:#fff}
