@@ -48,6 +48,23 @@ function regionPills(ROOT,pill){
   window.addEventListener("resize",later);
 }
 
+// optional: data-notes-after="<css selector>" moves the "Four things newcomers ask about" notes and the
+// call box out of the map and places them right after that element on the page
+function moveNotes(ROOT,sel,BRAND){
+  var notes=ROOT.querySelector(".notes");if(!notes)return;
+  var tries=0;
+  (function place(){
+    var tgt=document.querySelector(sel);
+    if(!tgt){if(++tries<80)setTimeout(place,100);return;}
+    if(tgt.nextElementSibling&&tgt.nextElementSibling.hasAttribute("data-suburbs-map-notes"))return;
+    var h=document.createElement("div");h.setAttribute("data-suburbs-map-notes","");h.style.display="block";
+    tgt.parentNode.insertBefore(h,tgt.nextSibling);
+    var sr=h.attachShadow({mode:"open"});
+    sr.innerHTML="<style>@import url(\""+BRAND.fonts+"\");\n"+BRAND.css+"\n:host{padding:8px 0 72px}.notes{padding-top:56px}</style><main class=\"wrap\">"+notes.outerHTML+"</main>";
+    notes.remove();
+  })();
+}
+
 function mount(HOST){
 if(HOST.shadowRoot)return;
 var brandKey=(HOST.getAttribute("data-brand")||"shcl").toLowerCase();
@@ -258,6 +275,7 @@ buildMap();fromHash();
 
 regionPills(ROOT,BRAND.pill);
 stickyTabs(HOST);
+if(HOST.getAttribute("data-notes-after"))moveNotes(ROOT,HOST.getAttribute("data-notes-after"),BRAND);
 }
 
 function boot(){document.querySelectorAll("#cghs-suburbs-guide,[data-suburbs-map]").forEach(function(h){try{mount(h);}catch(e){console.error("suburbs-map",e);}});}
