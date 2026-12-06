@@ -3,6 +3,7 @@
 // Embed on a page:
 //   <div data-suburbs-map data-brand="cghs"></div>          (or data-brand="shcl")
 //   <script src="https://cdn.jsdelivr.net/gh/chrisgrano/suburbs-map@main/dist/suburbs-map.js"></script>
+//   Add data-map-only to show just the tabs, map and region list (no notes, call box or fine print).
 // The old Sweet Home Chicagoland host <div id="cghs-suburbs-guide"> also works (defaults to the SHCL look).
 const fs = require("fs"), path = require("path");
 const S = p => fs.readFileSync(path.join(__dirname, "src", p), "utf8");
@@ -117,7 +118,9 @@ HOST.setAttribute("data-brand-active",brandKey);
 ${app}
 regionPills(ROOT,BRAND.pill);
 stickyTabs(HOST);
-if(HOST.getAttribute("data-notes-after"))moveNotes(ROOT,HOST.getAttribute("data-notes-after"),BRAND);
+// optional: data-map-only leaves off the newcomer notes, the call box and the "About the numbers" fine print
+if(HOST.hasAttribute("data-map-only")){var n=ROOT.querySelector(".notes"),f=ROOT.querySelector("footer");if(n)n.remove();if(f)f.remove();ROOT.appendChild(Object.assign(document.createElement("style"),{textContent:"main.wrap{padding-bottom:8px}"}));}
+else if(HOST.getAttribute("data-notes-after"))moveNotes(ROOT,HOST.getAttribute("data-notes-after"),BRAND);
 }
 
 function boot(){document.querySelectorAll("#cghs-suburbs-guide,[data-suburbs-map]").forEach(function(h){try{mount(h);}catch(e){console.error("suburbs-map",e);}});}

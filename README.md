@@ -19,6 +19,7 @@ One Chicagoland suburbs map, two looks:
 - Which towns have a chrisgrano.com guide page: `src/brands/cghs-guides.json`
 - Look: `src/base.css` (shared), `src/themes/shcl.css`, `src/themes/cghs.css`
 - Behavior: `src/app.js`; markup: `src/template.html`; brand text and fonts: `build.js`
+- Optional `data-map-only` on the map element shows just the region tabs, map and region list, leaving off the newcomer notes, call box and "About the numbers" fine print (used on the chrisgrano.com home page).
 - Optional `data-notes-after="<css selector>"` on the map element moves the newcomer notes and call box to just after that element on the page.
 
 Then run `node build.js` and commit `dist/suburbs-map.js`. `reference/` keeps the Sweet Home Chicagoland embed as it was live on 2026-12-05.
