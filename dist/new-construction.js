@@ -219,6 +219,7 @@ function init() {
     els.forEach(function (el) { el.shadowRoot.querySelector(".body").innerHTML = '<p style="font-size:15px">The community map is taking a moment. Call or text Chris at <a href="tel:' + TEL + '">' + PHONE + '</a> for the latest list.</p>'; });
   });
 }
+window.NC_INIT = init;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 setTimeout(init, 1500);
 

@@ -1,0 +1,23 @@
+<!-- CG-NC-START: New Construction page (/new-construction). Loads the community map, Coming Soon list and builder cards from chrisgrano/suburbs-map, adds FAQ schema, and keeps the page out of search until it's linked in the menu (set NOINDEX = false then). To remove, delete everything from CG-NC-START to CG-NC-END. -->
+<script>
+(function () {
+  var NOINDEX = true;
+  var FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need my own agent to buy new construction?", "acceptedAnswer": {"@type": "Answer", "text": "You don't have to, but the builder's sales team represents the builder. Your own agent compares communities, negotiates incentives, reviews the contract terms with your attorney and follows the build. Bring us in before your first visit, because many builders require your agent to register you then."}}, {"@type": "Question", "name": "Does using an agent raise the price?", "acceptedAnswer": {"@type": "Answer", "text": "In most builder communities, no. The builder typically pays the buyer's agent fee and the home's price is the same either way. We confirm each builder's terms and put our arrangement in writing before we tour."}}, {"@type": "Question", "name": "Can you negotiate with a builder?", "acceptedAnswer": {"@type": "Answer", "text": "Often, though rarely on the base price. Builders have more room on closing-cost credits, rate buydowns, lot premiums, options, and especially on quick move-in homes and near the end of a quarter or phase."}}, {"@type": "Question", "name": "Should I get an inspection on a brand-new home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Village inspections check code compliance, not workmanship. We recommend an independent inspection before drywall goes up and another before closing, then a walk-through before your warranty year ends."}}, {"@type": "Question", "name": "How long does it take to build?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by builder, season and permits. Many suburban production homes take roughly 6 to 10 months from contract to closing. A quick move-in home can close in weeks."}}, {"@type": "Question", "name": "Why might my first property tax bill be low?", "acceptedAnswer": {"@type": "Answer", "text": "In Illinois, a new home may first be assessed partly or only as land, so the first bill can be much lower than what you'll pay once it's fully assessed. Budget for the full amount from the start. We'll help you estimate it from similar homes nearby."}}, {"@type": "Question", "name": "Build new or buy resale?", "acceptedAnswer": {"@type": "Answer", "text": "New gets you today's layouts, efficiency and a warranty. Resale often gets you mature trees, bigger lots, finished basements and no wait. We'll run both side by side in the towns you're considering."}}]};
+  function onPage() { return /^\/new-construction\/?$/.test(location.pathname); }
+  function setup() {
+    if (!onPage()) return;
+    if (!document.getElementById('cg-nc-faq')) {
+      var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'cg-nc-faq'; ld.text = JSON.stringify(FAQ); document.head.appendChild(ld);
+      if (NOINDEX) { var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; m.id = 'cg-nc-noindex'; document.head.appendChild(m); }
+    }
+    if (!document.querySelector('[data-nc]:not([data-nc-ready])')) return;
+    if (window.NC_INIT) { window.NC_INIT(); return; }
+    if (document.getElementById('cg-nc-js')) return;
+    var s = document.createElement('script'); s.id = 'cg-nc-js'; s.async = true;
+    s.src = 'https://cdn.jsdelivr.net/gh/chrisgrano/suburbs-map@main/dist/new-construction.js?h=' + Math.floor(Date.now() / 3600000);
+    document.head.appendChild(s);
+  }
+  setup(); document.addEventListener('DOMContentLoaded', setup); setInterval(setup, 1000);
+})();
+</script>
+<!-- CG-NC-END -->
