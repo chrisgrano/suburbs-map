@@ -102,14 +102,14 @@ function openForm(root, host, o) {
 
 // ---------- community map ----------
 function mapWidget(root, host, d) {
-  var s = { region: "all", type: "all", price: "any", builder: null, soon: true, sel: host.getAttribute("data-select") || null };
+  var s = { region: "all", type: "all", price: "any", builder: "all", soon: true, sel: host.getAttribute("data-select") || null };
   var body = root.querySelector(".body");
   var pillRow = function (key, label, opts) {
-    return '<div class=frow><span class=k>' + label + '</span>' + opts.map(function (o) { return '<button type=button class=pill data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (s[key] === o[0]) + '">' + esc(o[1]) + '</button>'; }).join("") + (key === "price" ? '<button type=button class=pill data-k=soon aria-pressed="' + s.soon + '" style="margin-left:8px">+ Coming soon</button>' : "") + '</div>';
+    return '<div class=frow><span class=k>' + label + '</span><div class=pills>' + opts.map(function (o) { return '<button type=button class=pill data-k="' + key + '" data-v="' + o[0] + '" aria-pressed="' + (s[key] === o[0]) + '">' + esc(o[1]) + '</button>'; }).join("") + (key === "price" ? '<button type=button class=pill data-k=soon aria-pressed="' + s.soon + '" style="margin-left:8px">+ Coming soon</button>' : "") + '</div></div>';
   };
   function priceOk(p) { return s.price === "any" || (p > 0 && ((s.price === "u450" && p < 450000) || (s.price === "m" && p >= 450000 && p < 650000) || (s.price === "o650" && p >= 650000))); }
   function shown() {
-    return d.list.filter(function (c) { return (s.region === "all" || c.region === s.region) && (s.type === "all" || c.types.indexOf(s.type) >= 0) && priceOk(c.price || 0) && (!s.builder || c.builder === s.builder) && (s.soon || !c.soon); });
+    return d.list.filter(function (c) { return (s.region === "all" || c.region === s.region) && (s.type === "all" || c.types.indexOf(s.type) >= 0) && priceOk(c.price || 0) && (s.builder === "all" || c.builder === s.builder) && (s.soon || !c.soon); });
   }
   function render() {
     var items = shown(), sel = items.filter(function (c) { return c.id === s.sel; })[0] || null;
@@ -129,8 +129,9 @@ function mapWidget(root, host, d) {
       '<div class=ctas><button type=button class=btn data-act=info>' + (sel.soon ? "GET ON THE INTEREST LIST" : "GET INCENTIVES &amp; LOT MAP") + '</button>' + (sel.page ? '<a class=link href="' + esc(sel.page) + '">See models &amp; pricing</a>' : '<button type=button class=link data-act=tour>Tour with us</button>') + '</div></article>'
     ) : '<div class=hint><b>Tap any pin to see the details</b><p>Or pick a community from the list. Every pin is a community we can tour with you.</p></div>';
     body.innerHTML =
-      '<div class=top>' + (s.builder ? '<button type=button class=chipx data-act=clearb>' + esc(s.builder) + ' only&nbsp;&nbsp;✕</button>' : "") + 'Showing ' + items.length + ' of ' + d.list.length + '</div>' +
+      '<div class=top>Showing ' + items.length + ' of ' + d.list.length + '</div>' +
       '<div class=filters>' +
+      pillRow("builder", "Builder", [["all", "All builders"]].concat(d.builders.map(function (b) { return [b.name, b.name]; }))) +
       pillRow("region", "Region", [["all", "All regions"], ["west", "Western"], ["sw", "Southwest"], ["fox", "Fox Valley"], ["nw", "Northwest"], ["north", "North & North Shore"], ["south", "South"]]) +
       pillRow("type", "Home style", [["all", "Any style"], ["sf", "Single-family"], ["th", "Townhomes"], ["ranch", "Ranch & villas"], ["a55", "55+"], ["custom", "Custom build"]]) +
       pillRow("price", "Starting", [["any", "Any price"], ["u450", "Under $450K"], ["m", "$450K–$650K"], ["o650", "$650K+"]]) +
@@ -141,11 +142,11 @@ function mapWidget(root, host, d) {
   }
   body.addEventListener("click", function (e) {
     var b = e.target.closest("button,a"); if (!b) return;
-    if (b.dataset.k) { if (b.dataset.k === "soon") s.soon = !s.soon; else { s[b.dataset.k] = b.dataset.v; s.builder = null; } render(); return; }
+    if (b.dataset.k) { if (b.dataset.k === "soon") s.soon = !s.soon; else s[b.dataset.k] = b.dataset.v; render(); return; }
     if (b.dataset.id) { s.sel = s.sel === b.dataset.id ? null : b.dataset.id; render(); return; }
     var act = b.dataset.act, c = d.list.filter(function (x) { return x.id === s.sel; })[0];
     if (act === "close") { s.sel = null; render(); }
-    else if (act === "clearb") { s.builder = null; render(); }
+    else if (act === "clearb") { s.builder = "all"; render(); }
     else if (act === "info" && c) openForm(root, host, { intent: c.soon ? "interest-list" : "incentives", community: c.name, builder: c.builder, town: c.town, kicker: c.builder + " · " + c.town, title: c.soon ? "Get on the " + c.name + " interest list" : "Incentives & lot map for " + c.name, text: c.soon ? "We'll tell you when pricing and lots are released, before the model opens." : "We'll send today's pricing, incentives and the available lots, plus what we'd negotiate.", button: "SEND IT TO ME" });
     else if (act === "tour" && c) openForm(root, host, { intent: "tour", community: c.name, builder: c.builder, town: c.town, kicker: c.builder + " · " + c.town, title: "Tour " + c.name + " with us", text: "Pick a time that works and we'll register you with the builder and meet you there.", button: "REQUEST A TOUR" });
   });

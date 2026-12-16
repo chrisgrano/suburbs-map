@@ -7,8 +7,9 @@ button{font:inherit;cursor:pointer}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 .pill{padding:10px 16px;border-radius:999px;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;background:#fff;color:#1E2A33;border:1.5px solid #D8CDB9}
 .pill[aria-pressed=true]{background:#1E2A33;color:#fff;border-color:#1E2A33}
-.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.frow .k{width:104px}
+.frow{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start;gap:8px}
+.frow .k{padding-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
 .filters{display:flex;flex-direction:column;gap:14px}
 .top{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:18px;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:600;color:#5B6670}
 .chipx{padding:8px 14px;background:#1E2A33;color:#fff;border:0;border-radius:999px;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700}
@@ -86,4 +87,4 @@ textarea{min-height:80px;resize:vertical}
 .md::-webkit-scrollbar{display:none}
 .md .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:600;line-height:1.1}
 .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-@media (max-width:640px){.legend{left:8px;bottom:8px;padding:8px 10px;font-size:11px;gap:4px}.legend span:last-child{display:none}.bc{padding:22px}.bc b{font-size:27px}.frow .k{width:100%}.card h3{font-size:30px}.scroll{max-height:420px}.ci{grid-template-columns:1fr;gap:6px}}
+@media (max-width:640px){.legend{left:8px;bottom:8px;padding:8px 10px;font-size:11px;gap:4px}.legend span:last-child{display:none}.bc{padding:22px}.bc b{font-size:27px}.frow{grid-template-columns:1fr}.frow .k{padding-top:0}.card h3{font-size:30px}.scroll{max-height:420px}.ci{grid-template-columns:1fr;gap:6px}}
