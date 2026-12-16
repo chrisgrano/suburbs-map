@@ -1,5 +1,5 @@
 <style>
-section:has(.ncp){padding:0!important;max-width:none!important;background:#F7F4EF!important}
+section:has(.ncp){padding:0!important;max-width:none!important;background:#F7F4EF!important;overflow-x:clip}
 section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!important;padding-left:0!important;padding-right:0!important}
 .ncp{width:100vw;margin-left:calc(50% - 50vw);background:#F7F4EF;color:#1E2A33;font-family:'Open Sans',Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .ncp *{box-sizing:border-box}
@@ -26,14 +26,14 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .stats .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .ncp .stat{padding:30px 24px;border-left:1px solid #EAE3D7}
 .ncp .stat:first-child{border-left:0;padding-left:0}
-.ncp .stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:46px;font-weight:600;line-height:1;margin-top:8px}
-.ncp .stat small{display:block;margin-top:6px;font-size:13px;color:#5B6670}
+.ncp .stat .num{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:46px;font-weight:600;line-height:1;margin-top:8px}
+.ncp .stat .sub{display:block;margin-top:6px;font-size:13px;color:#5B6670}
 .ncp .stat .k{font-size:10.5px;color:#5B6670}
 /* text-first strip */
 .ncp .first{background:#F3ECDF}
 .ncp .first .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:20px;padding-bottom:20px}
 .ncp .first p{margin:0;font-size:15.5px}
-.ncp .first p b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
+.ncp .first p b,.ncp .first p strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
 .ncp .first a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;color:#8A6A35;text-decoration:none;white-space:nowrap}
 /* section nav */
 .ncp .snav{position:sticky;top:0;z-index:5;background:rgba(247,244,239,.96);border-bottom:1px solid #E4DED4;backdrop-filter:blur(6px)}
@@ -67,8 +67,8 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:2px solid #C9A96E}
 .ncp .steps li{padding:22px 18px 0 0}
 .ncp .steps .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:600;color:#C9A96E;line-height:1}
-.ncp .steps b{display:block;margin-top:10px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.04em}
-.ncp .steps span{display:block;margin-top:6px;font-size:14px;color:#4A5560}
+.ncp .steps .t{display:block;margin-top:10px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.04em}
+.ncp .steps .d{display:block;margin-top:6px;font-size:14px;color:#4A5560}
 /* quote */
 .ncp .quote{margin-top:clamp(64px,8vw,96px);background:#fff;border-top:1px solid #EAE3D7;border-bottom:1px solid #EAE3D7}
 .ncp .quote .w{padding-top:56px;padding-bottom:56px;max-width:980px;text-align:center}
@@ -91,7 +91,7 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .cta p{margin:12px 0 0;max-width:620px;color:#D5DBE0}
 .ncp .cta .acts{display:flex;flex-wrap:wrap;gap:12px}
 .ncp .fine{padding:22px 0 30px;font-size:12px;color:#7A848C;text-align:center}
-@media (max-width:720px){.ncp .stats .w{grid-template-columns:1fr 1fr;column-gap:16px}.ncp .stat{border-left:0;padding:20px 0}.ncp .stat b{font-size:36px}.ncp .snav{position:static}.ncp th,.ncp td{padding:14px}.ncp thead{display:none}.ncp tbody tr{display:block;padding:8px 0}.ncp tbody th,.ncp tbody td{display:block;width:auto}.ncp tbody td:before{display:block;font-family:Montserrat,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:#5B6670;margin-bottom:4px}.ncp tbody td:nth-of-type(1):before{content:"BUILDER'S SALES CONSULTANT"}.ncp tbody td:nth-of-type(2):before{content:"YOUR AGENT (US)";color:#8A6A35}.ncp .snav .w{gap:6px 18px}}
+@media (max-width:720px){.ncp .stats .w{grid-template-columns:1fr 1fr;column-gap:16px}.ncp .stat{border-left:0;padding:20px 0}.ncp .stat .num{font-size:36px}.ncp .snav{position:static}.ncp th,.ncp td{padding:14px}.ncp thead{display:none}.ncp tbody tr{display:block;padding:8px 0}.ncp tbody th,.ncp tbody td{display:block;width:auto}.ncp tbody td:before{display:block;font-family:Montserrat,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:#5B6670;margin-bottom:4px}.ncp tbody td:nth-of-type(1):before{content:"BUILDER'S SALES CONSULTANT"}.ncp tbody td:nth-of-type(2):before{content:"YOUR AGENT (US)";color:#8A6A35}.ncp .snav .w{gap:6px 18px}}
 </style>
 <div class="ncp">
   <header class="hero">
@@ -104,10 +104,10 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
   </header>
 
   <div class="stats"><div class="w">
-    <div class="stat"><div class="k">New homes sold, Q1 2026</div><b>1,528</b><small>Metro Chicago · Tracy Cross &amp; Assoc.</small></div>
-    <div class="stat"><div class="k">Of those, in the suburbs</div><b>1,445</b><small>858 single-family · 587 attached</small></div>
-    <div class="stat"><div class="k">Communities on this page</div><b><span data-nc-count="communities">170+</span></b><small>Checked every week</small></div>
-    <div class="stat"><div class="k">Builders featured</div><b><span data-nc-count="builders">9</span></b><small>National and Chicago-based</small></div>
+    <div class="stat"><div class="k">New homes sold, Q1 2026</div><div class="num">1,528</div><div class="sub">Metro Chicago · Tracy Cross &amp; Assoc.</div></div>
+    <div class="stat"><div class="k">Of those, in the suburbs</div><div class="num">1,445</div><div class="sub">858 single-family · 587 attached</div></div>
+    <div class="stat"><div class="k">Communities on this page</div><div class="num"><span data-nc-count="communities">170+</span></div><div class="sub">Checked every week</div></div>
+    <div class="stat"><div class="k">Builders featured</div><div class="num"><span data-nc-count="builders">9</span></div><div class="sub">National and Chicago-based</div></div>
   </div></div>
 
   <div class="first"><div class="w">
@@ -175,13 +175,13 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
     <div class="k">Our process</div>
     <h2>From first model visit to final walkthrough</h2>
     <ol class="steps">
-      <li><div class="n">01</div><b>Strategy call</b><span>Budget, timing, towns, must-haves, and whether you need to sell first.</span></li>
-      <li><div class="n">02</div><b>Short list &amp; tours</b><span>We register you, then tour models and quick move-ins together.</span></li>
-      <li><div class="n">03</div><b>Side-by-side</b><span>Standard features, lot premiums, HOA, taxes and incentives, compared.</span></li>
-      <li><div class="n">04</div><b>Contract</b><span>We negotiate and coordinate with your attorney and lender.</span></li>
-      <li><div class="n">05</div><b>Design center</b><span>A plan for what to upgrade now and what to skip.</span></li>
-      <li><div class="n">06</div><b>The build</b><span>Site visits plus pre-drywall and final inspections.</span></li>
-      <li><div class="n">07</div><b>Keys &amp; beyond</b><span>Walkthrough, closing, and your 11-month warranty walk.</span></li>
+      <li><div class="n">01</div><div class="t">Strategy call</div><div class="d">Budget, timing, towns, must-haves, and whether you need to sell first.</div></li>
+      <li><div class="n">02</div><div class="t">Short list &amp; tours</div><div class="d">We register you, then tour models and quick move-ins together.</div></li>
+      <li><div class="n">03</div><div class="t">Side-by-side</div><div class="d">Standard features, lot premiums, HOA, taxes and incentives, compared.</div></li>
+      <li><div class="n">04</div><div class="t">Contract</div><div class="d">We negotiate and coordinate with your attorney and lender.</div></li>
+      <li><div class="n">05</div><div class="t">Design center</div><div class="d">A plan for what to upgrade now and what to skip.</div></li>
+      <li><div class="n">06</div><div class="t">The build</div><div class="d">Site visits plus pre-drywall and final inspections.</div></li>
+      <li><div class="n">07</div><div class="t">Keys &amp; beyond</div><div class="d">Walkthrough, closing, and your 11-month warranty walk.</div></li>
     </ol>
   </div></section>
 
