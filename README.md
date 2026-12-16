@@ -23,3 +23,22 @@ One Chicagoland suburbs map, two looks:
 - Optional `data-notes-after="<css selector>"` on the map element moves the newcomer notes and call box to just after that element on the page.
 
 Then run `node build.js` and commit `dist/suburbs-map.js`. `reference/` keeps the Sweet Home Chicagoland embed as it was live on 2026-12-05.
+
+## New construction widgets (chrisgrano.com/new-construction)
+
+`dist/new-construction.js` draws the new construction community map, the Coming Soon list with the watchlist form, and the builder cards. Data lives in `new-construction/communities.json` and is fetched at page load (cached for about an hour), so updating that one file updates the page. No rebuild needed.
+
+Embed (Luxury Presence: mount points in Custom Content sections, the script in Global Scripts limited to the page):
+
+```html
+<div data-nc="map" data-lead-endpoint="https://…"></div>
+<div data-nc="coming" data-lead-endpoint="https://…"></div>
+<div data-nc="builders"></div>
+<span data-nc-count="communities"></span> <!-- also builders, soon -->
+<script src="https://cdn.jsdelivr.net/gh/chrisgrano/suburbs-map@main/dist/new-construction.js"></script>
+```
+
+- Forms POST JSON (`kind: "new-construction"`, `intent`: incentives | tour | interest-list | watchlist, community, builder, town, name, email, phone, towns, timeframe, message, page) to `data-lead-endpoint`. Without an endpoint the forms show Chris's number instead.
+- The page never links visitors to builder websites (registering directly with a builder can cost a buyer their representation).
+- `communities.json`: one community per line; `status` is coming_soon, pre_sales, grand_opening, model_open, now_selling, final_homes or sold_out (sold_out is hidden). `price` is a number or null; `priceLabel` is what's shown.
+- Edit `new-construction/src/*`, then `node new-construction/build.js`. After pushing, purge `https://purge.jsdelivr.net/gh/chrisgrano/suburbs-map@main/dist/new-construction.js` (and the json).
