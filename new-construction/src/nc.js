@@ -46,6 +46,17 @@ function shadow(el) {
 }
 function endpointFor(el) { return el.getAttribute("data-lead-endpoint") || window.NC_LEAD_ENDPOINT || ""; }
 
+function post(ep, body) {
+  var ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(function () { ctl.abort(); }, 75000);
+  return fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (t) clearTimeout(t); return r; }, function (e) { if (t) clearTimeout(t); throw e; });
+}
+var woke = {};
+function wake(ep) {
+  // The lead service sleeps when idle; nudge it awake as soon as a visitor opens the page.
+  try { var o = new URL(ep, location.href).origin; if (woke[o]) return; woke[o] = 1; fetch(o + "/", { mode: "no-cors", cache: "no-store" }).catch(function () { }); } catch (e) { }
+}
+
 // ---------- lead form (modal) ----------
 function openForm(root, host, o) {
   var ep = endpointFor(host);
@@ -56,6 +67,7 @@ function openForm(root, host, o) {
     '<label>Phone<input name=phone type=tel autocomplete=tel required></label>' +
     (o.towns ? '<label>Towns you\'re considering<input name=towns placeholder="e.g. Naperville, Oswego, Plainfield"></label>' : "") +
     (o.timeframe ? '<label>When are you hoping to move?<select name=timeframe><option>Within 6 months</option><option>6–12 months</option><option>1–2 years</option><option>Just exploring</option></select></label>' : "") +
+    '<input name=website tabindex=-1 autocomplete=off aria-hidden=true style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
     '<label>Anything we should know? <span class=small>(optional)</span><textarea name=message></textarea></label>' +
     '<div class=msg></div><button class=go type=submit>' + esc(o.button || "SEND") + '</button>' +
     '<span class=small>By sending this you agree that Chris Grano Home Specialists may call, text or email you about new construction. We never sell your information.</span>'
@@ -76,8 +88,8 @@ function openForm(root, host, o) {
     if (!v.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email || "") || digits.length < 10) { msg.innerHTML = '<div class=err>Please add your name, email and a 10-digit phone number.</div>'; return; }
     var btn = f.querySelector(".go"); btn.disabled = true; btn.textContent = "SENDING…";
     var body = { kind: "new-construction", intent: o.intent, community: o.community || "", builder: o.builder || "", town: o.town || "",
-      name: v.name, email: v.email, phone: v.phone, towns: v.towns || "", timeframe: v.timeframe || "", message: v.message || "", page: location.href };
-    fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
+      name: v.name, email: v.email, phone: v.phone, towns: v.towns || "", timeframe: v.timeframe || "", message: v.message || "", website: v.website || "", page: location.href };
+    post(ep, body).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       f.innerHTML = '<div class=mh><div class=t>' + esc(o.done || "Got it, thank you!") + '</div><button type=button class=x aria-label="Close">✕</button></div><p style="margin:0;font-size:15px;line-height:1.6;color:#33414C">Chris or someone on our team will reach out shortly. Need us sooner? Call or text <a href="tel:' + TEL + '">' + PHONE + '</a>.</p>';
       f.querySelector(".x").addEventListener("click", close);
@@ -153,7 +165,7 @@ function comingWidget(root, host, d) {
   var ep = endpointFor(host);
   root.querySelector(".body").innerHTML = '<section class=cs><div class=l><div class=k>COMING SOON</div><h2>Get in before the model opens</h2><p class=sub>Early buyers usually get the best lot choice, and sometimes pre-construction pricing. These are the ' + list.length + ' communities we\'re watching.</p><div class=cl>' + items + '</div></div>' +
     '<form class=wl novalidate><div class=t>Join the New Construction Watchlist</div><p>First word on new communities, price releases and builder incentives in the towns you pick. About twice a month.</p>' +
-    (ep ? '<label>Name<input name=name autocomplete=name></label><label>Email<input name=email type=email autocomplete=email></label><label>Phone<input name=phone type=tel autocomplete=tel></label><label>Towns you\'re considering<input name=towns placeholder="e.g. Naperville, Oswego, Plainfield"></label><label>When are you hoping to move?<select name=timeframe><option>Within 6 months</option><option>6–12 months</option><option>1–2 years</option><option>Just exploring</option></select></label><div class=msg></div><button class=go type=submit>ADD ME TO THE WATCHLIST</button><span class=small>By joining you agree that Chris Grano Home Specialists may call, text or email you about new construction. Unsubscribe anytime.</span>'
+    (ep ? '<input name=website tabindex=-1 autocomplete=off aria-hidden=true style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' + '<label>Name<input name=name autocomplete=name></label><label>Email<input name=email type=email autocomplete=email></label><label>Phone<input name=phone type=tel autocomplete=tel></label><label>Towns you\'re considering<input name=towns placeholder="e.g. Naperville, Oswego, Plainfield"></label><label>When are you hoping to move?<select name=timeframe><option>Within 6 months</option><option>6–12 months</option><option>1–2 years</option><option>Just exploring</option></select></label><div class=msg></div><button class=go type=submit>ADD ME TO THE WATCHLIST</button><span class=small>By joining you agree that Chris Grano Home Specialists may call, text or email you about new construction. Unsubscribe anytime.</span>'
       : '<p>Call or text Chris at <a href="tel:' + TEL + '"><b>' + PHONE + '</b></a> to get on the list.</p>') + '</form></section>';
   var f = root.querySelector("form.wl");
   if (ep) f.addEventListener("submit", function (e) {
@@ -162,7 +174,7 @@ function comingWidget(root, host, d) {
     var msg = f.querySelector(".msg");
     if (!v.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email || "") || (v.phone || "").replace(/\D/g, "").length < 10) { msg.innerHTML = '<div class=err>Please add your name, email and a 10-digit phone number.</div>'; return; }
     var btn = f.querySelector(".go"); btn.disabled = true; btn.textContent = "ADDING…";
-    fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "new-construction", intent: "watchlist", name: v.name, email: v.email, phone: v.phone, towns: v.towns, timeframe: v.timeframe, page: location.href }) })
+    post(ep, { kind: "new-construction", intent: "watchlist", name: v.name, email: v.email, phone: v.phone, towns: v.towns, timeframe: v.timeframe, website: v.website || "", page: location.href })
       .then(function (r) { if (!r.ok) throw new Error(r.status); f.innerHTML = '<div class=t>You\'re on the list.</div><p>We\'ll be in touch before the next model opens in the towns you picked.</p>'; })
       .catch(function () { btn.disabled = false; btn.textContent = "ADD ME TO THE WATCHLIST"; msg.innerHTML = '<div class=err>That didn\'t go through. Please call or text <a href="tel:' + TEL + '">' + PHONE + '</a>.</div>'; });
   });
@@ -187,7 +199,7 @@ function init() {
   var els = document.querySelectorAll("[data-nc]:not([data-nc-ready])");
   if (!els.length && !document.querySelector("[data-nc-count]")) return;
   addFonts();
-  els.forEach(function (el) { el.setAttribute("data-nc-ready", "1"); shadow(el); });
+  els.forEach(function (el) { el.setAttribute("data-nc-ready", "1"); shadow(el); var ep = endpointFor(el); if (ep) wake(ep); });
   load().then(function (d) {
     counts(d);
     els.forEach(function (el) {
