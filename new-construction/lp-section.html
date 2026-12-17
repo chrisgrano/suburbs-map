@@ -14,32 +14,24 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
 .ncp .btn.ghost:hover{border-color:#C9A96E;color:#E2CFA6}
 /* hero */
-.ncp .hero{position:relative;overflow:hidden;background:#1E2A33;color:#fff;padding:clamp(150px,16vw,200px) 0 clamp(64px,7vw,96px)}
+.ncp .hero{position:relative;overflow:hidden;background:#1E2A33;color:#fff;padding:clamp(150px,16vw,200px) 0 0}
 .ncp .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.10) 1px,transparent 1px),linear-gradient(rgba(201,169,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.05) 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
 .ncp .hero .w{position:relative}
 .ncp .hero .k{color:#C9A96E}
 .ncp .hero h1{font-size:clamp(52px,7vw,92px);margin-top:18px;max-width:780px}
 .ncp .hero p{font-size:18px;color:#D5DBE0;max-width:600px;margin:22px 0 0}
 .ncp .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-/* stats */
-.ncp .stats{background:#fff;border-bottom:1px solid #EAE3D7}
-.ncp .stats .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.ncp .stat{padding:30px 24px;border-left:1px solid #EAE3D7}
-.ncp .stat:first-child{border-left:0;padding-left:0}
-.ncp .stat .num{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:46px;font-weight:600;line-height:1;margin-top:8px}
-.ncp .stat .sub{display:block;margin-top:6px;font-size:13px;color:#5B6670}
-.ncp .stat .k{font-size:10.5px;color:#5B6670}
 /* text-first strip */
 .ncp .first{background:#F3ECDF}
 .ncp .first .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:20px;padding-bottom:20px}
 .ncp .first p{margin:0;font-size:15.5px}
 .ncp .first p b,.ncp .first p strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
 .ncp .first a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;color:#8A6A35;text-decoration:none;white-space:nowrap}
-/* section nav */
-.ncp .snav{position:sticky;top:0;z-index:5;background:rgba(247,244,239,.96);border-bottom:1px solid #E4DED4;backdrop-filter:blur(6px)}
-.ncp .snav .w{display:flex;flex-wrap:wrap;gap:6px 28px;padding-top:12px;padding-bottom:12px}
-.ncp .snav a{font-family:Montserrat,Arial,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#5B6670;text-decoration:none}
-.ncp .snav a:hover{color:#8A6A35}
+/* section nav, along the bottom of the hero */
+.ncp .snav{position:relative;margin-top:clamp(56px,6vw,84px);border-top:1px solid rgba(201,169,110,.35);background:rgba(16,24,30,.45)}
+.ncp .snav .w{display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:20px;padding-bottom:20px}
+.ncp .snav a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;color:#E6EAED;text-decoration:none}
+.ncp .snav a:hover{color:#C9A96E}
 .ncp .blk{padding:clamp(64px,8vw,96px) 0 0;scroll-margin-top:60px}
 .ncp .blk:last-of-type{padding-bottom:clamp(64px,8vw,96px)}
 .ncp .mount{margin-top:32px;min-height:200px}
@@ -91,7 +83,7 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .cta p{margin:12px 0 0;max-width:620px;color:#D5DBE0}
 .ncp .cta .acts{display:flex;flex-wrap:wrap;gap:12px}
 .ncp .fine{padding:22px 0 30px;font-size:12px;color:#7A848C;text-align:center}
-@media (max-width:720px){.ncp .stats .w{grid-template-columns:1fr 1fr;column-gap:16px}.ncp .stat{border-left:0;padding:20px 0}.ncp .stat .num{font-size:36px}.ncp .snav{position:static}.ncp th,.ncp td{padding:14px}.ncp thead{display:none}.ncp tbody tr{display:block;padding:8px 0}.ncp tbody th,.ncp tbody td{display:block;width:auto}.ncp tbody td:before{display:block;font-family:Montserrat,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:#5B6670;margin-bottom:4px}.ncp tbody td:nth-of-type(1):before{content:"BUILDER'S SALES CONSULTANT"}.ncp tbody td:nth-of-type(2):before{content:"YOUR AGENT (US)";color:#8A6A35}.ncp .snav .w{gap:6px 18px}}
+@media (max-width:720px){.ncp th,.ncp td{padding:14px}.ncp thead{display:none}.ncp tbody tr{display:block;padding:8px 0}.ncp tbody th,.ncp tbody td{display:block;width:auto}.ncp tbody td:before{display:block;font-family:Montserrat,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:#5B6670;margin-bottom:4px}.ncp tbody td:nth-of-type(1):before{content:"BUILDER'S SALES CONSULTANT"}.ncp tbody td:nth-of-type(2):before{content:"YOUR AGENT (US)";color:#8A6A35}.ncp .snav .w{gap:10px 20px}}
 </style>
 <div class="ncp">
   <header class="hero">
@@ -101,23 +93,15 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
       <p>Every builder, community and model we're tracking across the Chicago suburbs, plus the advice the model-home sales team won't give you. We represent you, not the builder.</p>
       <div class="acts"><a class="btn" href="#communities">Browse communities →</a><a class="btn ghost" href="sms:+16308646449">Talk to us before you visit a model</a></div>
     </div>
+    <nav class="snav" aria-label="On this page"><div class="w">
+      <a href="#communities">COMMUNITIES</a><a href="#coming-soon">COMING SOON</a><a href="#builders">BUILDERS</a><a href="#how-we-help">HOW WE HELP</a><a href="#why-agent">WHY AN AGENT</a><a href="#process">OUR PROCESS</a><a href="#faq">FAQ</a>
+    </div></nav>
   </header>
-
-  <div class="stats"><div class="w">
-    <div class="stat"><div class="k">New homes sold, Q1 2026</div><div class="num">1,528</div><div class="sub">Metro Chicago · Tracy Cross &amp; Assoc.</div></div>
-    <div class="stat"><div class="k">Of those, in the suburbs</div><div class="num">1,445</div><div class="sub">858 single-family · 587 attached</div></div>
-    <div class="stat"><div class="k">Communities on this page</div><div class="num"><span data-nc-count="communities">170+</span></div><div class="sub">Checked every week</div></div>
-    <div class="stat"><div class="k">Builders featured</div><div class="num"><span data-nc-count="builders">9</span></div><div class="sub">National and Chicago-based</div></div>
-  </div></div>
 
   <div class="first"><div class="w">
     <p><b>Visiting a model this weekend?</b> Text us first. Many builders only honor your own agent if we're registered on your very first visit.</p>
     <a href="sms:+16308646449">TEXT (630) 864-6449 →</a>
   </div></div>
-
-  <nav class="snav" aria-label="On this page"><div class="w">
-    <a href="#communities">COMMUNITIES</a><a href="#coming-soon">COMING SOON</a><a href="#builders">BUILDERS</a><a href="#how-we-help">HOW WE HELP</a><a href="#why-agent">WHY AN AGENT</a><a href="#process">OUR PROCESS</a><a href="#faq">FAQ</a>
-  </div></nav>
 
   <section class="blk" id="communities"><div class="w">
     <div class="k">Community map</div>
