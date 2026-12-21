@@ -121,12 +121,15 @@ function core(n) { return words(n).filter(function (w) { return GENERIC.indexOf(
 function kmApart(a, b) { return Math.sqrt(Math.pow((a.lat - b.latitude) * 111, 2) + Math.pow((a.lng - b.longitude) * 83, 2)); }
 // Exact name first, then the same name without words like "Townhomes", then a shortened name close to the pin.
 // A listing whose subdivision is another community's exact name never counts here.
+// Brokerages that list for one builder, so two builders sharing a subdivision don't show each other's homes.
+var OFFICE = { "daynae gaudio": "D.R. Horton", "homesmart connect llc": "Lennar", "little realty": "M/I Homes", "twin vines real estate svcs": "Pulte Homes", "home sell flat llc": "Ryan Homes" };
+function otherBuilder(c, x) { var b = OFFICE[String(x.listOfficeName || "").toLowerCase().trim()]; return !!b && b !== (c.builder === "Del Webb" ? "Pulte Homes" : c.builder); }
 function matchHomes(c, items, all) {
   var cf = full(c.name), cc = core(c.name), others = {};
   all.forEach(function (o) { if (o.id !== c.id && full(o.name) !== cf) others[full(o.name)] = 1; });
   var t = [[], [], []];
   items.forEach(function (x) {
-    if (!x.subdivisionName || x.newConstructionYn === false || x.latitude == null) return;
+    if (!x.subdivisionName || x.newConstructionYn === false || x.latitude == null || otherBuilder(c, x)) return;
     var xf = full(x.subdivisionName), xc = core(x.subdivisionName), km = kmApart(c, x);
     if (xf === cf) { t[0].push(x); return; }
     if (!xc.length || !cc.length) return;
@@ -137,7 +140,10 @@ function matchHomes(c, items, all) {
   });
   var hit = t[0].length ? t[0] : t[1].length ? t[1] : t[2];
   var sf = c.types.indexOf("sf") >= 0, th = c.types.indexOf("th") >= 0;
-  if (sf !== th) hit = hit.filter(function (x) { return sf ? x.lpPropertyType === "HOUSE" : x.lpPropertyType !== "HOUSE"; });
+  if (sf !== th) {
+    var typed = hit.filter(function (x) { return sf ? x.lpPropertyType === "HOUSE" : x.lpPropertyType !== "HOUSE"; });
+    if (typed.length || hit !== t[0]) hit = typed; // an exact name wins over how the MLS filed the home style
+  }
   return hit;
 }
 // "Sonoma Trails Townhomes" may use listings filed under "Sonoma Trails" only when no other builder owns that name.
@@ -160,13 +166,14 @@ function searchLink(c, homes) {
 }
 function homesHtml(c, homes) {
   if (!homes.length) return c.soon ? "" : '<div class=hs><p class=hn>No homes from this community are on the MLS right now. Ask us what the builder has available.</p></div>';
+  var place = homes.every(function (x) { return x.subdivisionName === homes[0].subdivisionName; }) ? homes[0].subdivisionName : c.name;
   return '<div class=hs><div class=hh><span class="k gold">For sale here now</span><span class=hc>' + homes.length + (homes.length === 1 ? " home" : " homes") + '</span></div>' +
     homes.slice(0, 3).map(function (x) {
       var ph = x.lpPrimaryPhoto && (x.lpPrimaryPhoto.smallUrl || x.lpPrimaryPhoto.photoUrl), bits = [];
       if (x.bedroomsTotal) bits.push(x.bedroomsTotal + " bd"); if (x.lpTotalDecimalBath) bits.push(x.lpTotalDecimalBath + " ba"); if (x.lpSqft) bits.push(Number(x.lpSqft).toLocaleString("en-US") + " sqft");
       return '<a class=hm target=_blank rel=noopener href="/home-search/listings/' + esc(encodeURIComponent(x.lpListingSlug)) + '"><span class=hp>' + (ph ? '<img loading=lazy alt="" src="' + esc(ph) + '">' : "") + '</span><span class=hd><b>$' + Number(x.listPrice).toLocaleString("en-US") + '</b><span>' + esc(bits.join(" \u00b7 ")) + '</span><span>' + esc(x.lpShowAddress === false ? x.city : x.lpDisplayAddress) + '</span><small>Listed by ' + esc(x.listOfficeName) + ' \u00b7 MLS # ' + esc(x.listingId) + ' <img class=br alt="Broker Reciprocity" src="https://res.cloudinary.com/luxuryp/images/f_auto,q_auto/naxb72lsnxoqc6sje06l/broker-reciprocity2"></small></span></a>';
     }).join("") +
-    '<a class="link ha" target=_blank rel=noopener href="' + esc(searchLink(c, homes)) + '">See everything for sale in ' + esc(c.name) + ' \u2192</a></div>';
+    '<a class="link ha" target=_blank rel=noopener href="' + esc(searchLink(c, homes)) + '">See everything for sale in ' + esc(place) + ' \u2192</a></div>';
 }
 
 // ---------- community map ----------
