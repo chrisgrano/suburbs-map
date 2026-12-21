@@ -104,7 +104,7 @@ function openForm(root, host, o) {
 // Asks the Luxury Presence home search on this site for new-build MLS listings around a community's pin,
 // then keeps the ones whose MLS subdivision matches the community. If the search changes or fails, the card just omits them.
 var SEARCH_URL = window.NC_SEARCH_URL || "/federation";
-var HOMES_Q = "query NcListings($filter: MlsListingsFilterInput, $p: MlsListingsPaginationInput, $s: [MlsListingsSortInput!], $o: MlsListingsOptionsInput) { mlsListings(filter: $filter, pagination: $p, sort: $s, options: $o) { total items { displayId listingId lpListingSlug listPrice lpDisplayAddress lpShowAddress city bedroomsTotal lpTotalDecimalBath lpSqft lpPropertyType newConstructionYn subdivisionName latitude longitude listOfficeName lpPrimaryPhoto { photoUrl smallUrl } } } }";
+var HOMES_Q = "query NcListings($filter: MlsListingsFilterInput, $p: MlsListingsPaginationInput, $s: [MlsListingsSortInput!], $o: MlsListingsOptionsInput) { mlsListings(filter: $filter, pagination: $p, sort: $s, options: $o) { total items { displayId listingId lpListingSlug listPrice lpDisplayAddress lpShowAddress city bedroomsTotal lpTotalDecimalBath lpSqft lpPropertyType propertySubType newConstructionYn subdivisionName latitude longitude listOfficeName lpPrimaryPhoto { photoUrl smallUrl } } } }";
 var SMALL = " the at of in on by and a ii ", GENERIC = " estates towns homes single family villas villa ranch ranches collection duplexes del webb traditional freedom north subdivision ";
 function words(n) {
   return String(n || "").toLowerCase().replace(/['\u2019]/g, "").replace(/\b(townhomes?|townhouses?|townes?|town)\b/g, "towns").replace(/\bestate\b/g, "estates").split(/[^a-z0-9]+/).filter(function (w) { return w && SMALL.indexOf(" " + w + " ") < 0; });
@@ -117,6 +117,11 @@ function kmApart(a, b) { return Math.sqrt(Math.pow((a.lat - b.latitude) * 111, 2
 // Brokerages that list for one builder, so two builders sharing a subdivision don't show each other's homes.
 var OFFICE = { "daynae gaudio": "D.R. Horton", "homesmart connect llc": "Lennar", "little realty": "M/I Homes", "twin vines real estate svcs": "Pulte Homes", "home sell flat llc": "Ryan Homes" };
 function otherBuilder(c, x) { var b = OFFICE[String(x.listOfficeName || "").toLowerCase().trim()]; return !!b && b !== (c.builder === "Del Webb" ? "Pulte Homes" : c.builder); }
+// "th" = attached homes only, "sf" = detached only, "" = the community sells both (or we don't know), so show everything.
+function homeStyle(c) {
+  var sf = c.types.indexOf("sf") >= 0 || c.types.indexOf("custom") >= 0, th = c.types.indexOf("th") >= 0;
+  return sf === th ? "" : sf ? "sf" : "th";
+}
 function matchHomes(c, items, all) {
   var cf = full(c.name), cc = core(c.name), others = {};
   all.forEach(function (o) { if (o.id !== c.id && full(o.name) !== cf) others[full(o.name)] = 1; });
@@ -132,10 +137,13 @@ function matchHomes(c, items, all) {
     if (a.every(function (w) { return b.indexOf(w) >= 0; })) t[2].push(x);
   });
   var hit = t[0].length ? t[0] : t[1].length ? t[1] : t[2];
-  var sf = c.types.indexOf("sf") >= 0, th = c.types.indexOf("th") >= 0;
-  if (sf !== th) {
-    var typed = hit.filter(function (x) { return sf ? x.lpPropertyType === "HOUSE" : x.lpPropertyType !== "HOUSE"; });
-    if (typed.length || hit !== t[0]) hit = typed; // an exact name wins over how the MLS filed the home style
+  var style = homeStyle(c);
+  if (style) hit = hit.filter(function (x) { return (x.lpPropertyType === "HOUSE") === (style === "sf"); });
+  if (style === "th") {
+    // Ranch townhomes and duplexes have their own MLS subtypes; split them when a community comes in both kinds.
+    var ranch = c.types.indexOf("ranch") >= 0, key = core(c.name).join(" ");
+    var sibling = all.some(function (o) { return o.id !== c.id && o.builder === c.builder && homeStyle(o) === "th" && core(o.name).join(" ") === key && (o.types.indexOf("ranch") >= 0) !== ranch; });
+    if (sibling) hit = hit.filter(function (x) { return /ranch|duplex/i.test([].concat(x.propertySubType || []).join(" ")) === ranch; });
   }
   return hit;
 }
@@ -155,18 +163,19 @@ function homesFor(c, all) {
 function searchLink(c, homes) {
   var subs = [], k = 6, n = c.lat + k / 111, s = c.lat - k / 111, e = c.lng + k / 83, w = c.lng - k / 83;
   homes.forEach(function (x) { if (subs.indexOf(x.subdivisionName) < 0) subs.push(x.subdivisionName); });
-  return "/home-search/listings?center=" + encodeURIComponent(JSON.stringify({ lat: c.lat, lng: c.lng })) + "&boundary=" + encodeURIComponent(JSON.stringify([[[n, w], [n, e], [s, e], [s, w], [n, w]]])) + "&dynamicFilters=" + encodeURIComponent(JSON.stringify({ subdivisionName: { value: subs, matchAll: false } }));
+  return "/home-search/listings?center=" + encodeURIComponent(JSON.stringify({ lat: c.lat, lng: c.lng })) + "&boundary=" + encodeURIComponent(JSON.stringify([[[n, w], [n, e], [s, e], [s, w], [n, w]]])) + "&dynamicFilters=" + encodeURIComponent(JSON.stringify({ subdivisionName: { value: subs, matchAll: false } })) +
+    (homeStyle(c) ? "&propertyType=" + encodeURIComponent(JSON.stringify(homeStyle(c) === "sf" ? ["HOUSE"] : ["TOWNHOUSE", "CONDO", "MULTI_FAMILY"])) : "");
 }
 function homesHtml(c, homes) {
-  if (!homes.length) return c.soon ? "" : '<div class=hs><p class=hn>No homes from this community are on the MLS right now. Ask us what the builder has available.</p></div>';
+  if (!homes.length) return c.soon ? "" : '<div class=hs><p class=hn>No ' + ({ sf: "single-family homes", th: "townhomes" }[homeStyle(c)] || "homes") + ' from this community are on the MLS right now. Ask us what the builder has available.</p></div>';
   var place = homes.every(function (x) { return x.subdivisionName === homes[0].subdivisionName; }) ? homes[0].subdivisionName : c.name;
-  return '<div class=hs><div class=hh><span class="k gold">For sale here now</span><span class=hc>' + homes.length + (homes.length === 1 ? " home" : " homes") + '</span></div>' +
+  return '<div class=hs><div class=hh><span class="k gold">' + ({ sf: "Single-family homes for sale", th: "Townhomes for sale" }[homeStyle(c)] || "For sale here now") + '</span><span class=hc>' + homes.length + (homes.length === 1 ? " home" : " homes") + '</span></div>' +
     homes.slice(0, 3).map(function (x) {
       var ph = x.lpPrimaryPhoto && (x.lpPrimaryPhoto.smallUrl || x.lpPrimaryPhoto.photoUrl), bits = [];
       if (x.bedroomsTotal) bits.push(x.bedroomsTotal + " bd"); if (x.lpTotalDecimalBath) bits.push(x.lpTotalDecimalBath + " ba"); if (x.lpSqft) bits.push(Number(x.lpSqft).toLocaleString("en-US") + " sqft");
       return '<a class=hm target=_blank rel=noopener href="/home-search/listings/' + esc(encodeURIComponent(x.lpListingSlug)) + '"><span class=hp>' + (ph ? '<img loading=lazy alt="" src="' + esc(ph) + '">' : "") + '</span><span class=hd><b>$' + Number(x.listPrice).toLocaleString("en-US") + '</b><span>' + esc(bits.join(" \u00b7 ")) + '</span><span>' + esc(x.lpShowAddress === false ? x.city : x.lpDisplayAddress) + '</span><small>Listed by ' + esc(x.listOfficeName) + ' \u00b7 MLS # ' + esc(x.listingId) + ' <img class=br alt="Broker Reciprocity" src="https://res.cloudinary.com/luxuryp/images/f_auto,q_auto/naxb72lsnxoqc6sje06l/broker-reciprocity2"></small></span></a>';
     }).join("") +
-    '<a class="link ha" target=_blank rel=noopener href="' + esc(searchLink(c, homes)) + '">See everything for sale in ' + esc(place) + ' \u2192</a></div>';
+    '<a class="link ha" target=_blank rel=noopener href="' + esc(searchLink(c, homes)) + '">See all ' + ({ sf: "single-family homes", th: "townhomes" }[homeStyle(c)] || "homes") + ' in ' + esc(place) + ' \u2192</a></div>';
 }
 
 // ---------- community map ----------
