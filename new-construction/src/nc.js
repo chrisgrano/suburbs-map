@@ -100,6 +100,68 @@ function openForm(root, host, o) {
   });
 }
 
+// ---------- homes for sale (from the site's own home search) ----------
+// Asks the Luxury Presence home search on this site for new-build MLS listings around a community's pin,
+// then keeps the ones whose MLS subdivision matches the community. If the search changes or fails, the card just omits them.
+var SEARCH_URL = window.NC_SEARCH_URL || "/federation";
+var HOMES_Q = "query NcListings($filter: MlsListingsFilterInput, $p: MlsListingsPaginationInput, $s: [MlsListingsSortInput!], $o: MlsListingsOptionsInput) { mlsListings(filter: $filter, pagination: $p, sort: $s, options: $o) { total items { displayId listingId lpListingSlug listPrice lpDisplayAddress lpShowAddress city bedroomsTotal lpTotalDecimalBath lpSqft lpPropertyType newConstructionYn subdivisionName latitude longitude listOfficeName lpPrimaryPhoto { photoUrl smallUrl } } } }";
+var SMALL = " the at of in on by and a ii ", GENERIC = " estates towns homes single family villas villa ranch ranches collection duplexes del webb traditional freedom north subdivision ";
+function words(n) {
+  return String(n || "").toLowerCase().replace(/['\u2019]/g, "").replace(/\b(townhomes?|townhouses?|townes?|town)\b/g, "towns").replace(/\bestate\b/g, "estates").split(/[^a-z0-9]+/).filter(function (w) { return w && SMALL.indexOf(" " + w + " ") < 0; });
+}
+function full(n) { return words(n).join(" "); }
+function core(n) { return words(n).filter(function (w) { return GENERIC.indexOf(" " + w + " ") < 0; }); }
+function kmApart(a, b) { return Math.sqrt(Math.pow((a.lat - b.latitude) * 111, 2) + Math.pow((a.lng - b.longitude) * 83, 2)); }
+// Exact name first, then the same name without words like "Townhomes", then a shortened name close to the pin.
+// A listing whose subdivision is another community's exact name never counts here.
+function matchHomes(c, items, all) {
+  var cf = full(c.name), cc = core(c.name), others = {};
+  all.forEach(function (o) { if (o.id !== c.id && full(o.name) !== cf) others[full(o.name)] = 1; });
+  var t = [[], [], []];
+  items.forEach(function (x) {
+    if (!x.subdivisionName || x.newConstructionYn === false || x.latitude == null) return;
+    var xf = full(x.subdivisionName), xc = core(x.subdivisionName), km = kmApart(c, x);
+    if (xf === cf) { t[0].push(x); return; }
+    if (!xc.length || !cc.length) return;
+    if (xc.join(" ") === cc.join(" ")) { if (!others[xf] || sameProject(c, xf, all)) t[1].push(x); return; }
+    if (others[xf] || km > 2.5) return;
+    var a = xc.length < cc.length ? xc : cc, b = a === xc ? cc : xc;
+    if (a.every(function (w) { return b.indexOf(w) >= 0; })) t[2].push(x);
+  });
+  var hit = t[0].length ? t[0] : t[1].length ? t[1] : t[2];
+  var sf = c.types.indexOf("sf") >= 0, th = c.types.indexOf("th") >= 0;
+  if (sf !== th) hit = hit.filter(function (x) { return sf ? x.lpPropertyType === "HOUSE" : x.lpPropertyType !== "HOUSE"; });
+  return hit;
+}
+// "Sonoma Trails Townhomes" may use listings filed under "Sonoma Trails" only when no other builder owns that name.
+function sameProject(c, xf, all) { return all.every(function (o) { return full(o.name) !== xf || o.builder === c.builder; }); }
+var homesP = {};
+function homesFor(c, all) {
+  if (!homesP[c.id]) {
+    var k = 5, f = { lpLocation: { boundingBox: { topLeftLat: c.lat + k / 111, topLeftLon: c.lng - k / 83, bottomRightLat: c.lat - k / 111, bottomRightLon: c.lng + k / 83 } }, feedIds: ["mlsgrid_mred"], lpSaleLease: "SALE", lpListingStatus: ["ACTIVE", "COMING_SOON"], lpYearBuilt: { gte: new Date().getFullYear() - 1 } };
+    homesP[c.id] = fetch(SEARCH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: HOMES_Q, variables: { filter: f, p: { page: 1, limit: 200 }, s: [{ field: "listPrice", order: "ASC" }], o: { collapseBy: "UNIQUE_ADDRESS" } } }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (!j.data || !j.data.mlsListings) throw new Error("search"); return matchHomes(c, j.data.mlsListings.items, all); });
+    homesP[c.id].catch(function () { delete homesP[c.id]; });
+  }
+  return homesP[c.id];
+}
+function searchLink(c, homes) {
+  var subs = [], k = 6, n = c.lat + k / 111, s = c.lat - k / 111, e = c.lng + k / 83, w = c.lng - k / 83;
+  homes.forEach(function (x) { if (subs.indexOf(x.subdivisionName) < 0) subs.push(x.subdivisionName); });
+  return "/home-search/listings?center=" + encodeURIComponent(JSON.stringify({ lat: c.lat, lng: c.lng })) + "&boundary=" + encodeURIComponent(JSON.stringify([[[n, w], [n, e], [s, e], [s, w], [n, w]]])) + "&dynamicFilters=" + encodeURIComponent(JSON.stringify({ subdivisionName: { value: subs, matchAll: false } }));
+}
+function homesHtml(c, homes) {
+  if (!homes.length) return c.soon ? "" : '<div class=hs><p class=hn>No homes from this community are on the MLS right now. Ask us what the builder has available.</p></div>';
+  return '<div class=hs><div class=hh><span class="k gold">For sale here now</span><span class=hc>' + homes.length + (homes.length === 1 ? " home" : " homes") + '</span></div>' +
+    homes.slice(0, 3).map(function (x) {
+      var ph = x.lpPrimaryPhoto && (x.lpPrimaryPhoto.smallUrl || x.lpPrimaryPhoto.photoUrl), bits = [];
+      if (x.bedroomsTotal) bits.push(x.bedroomsTotal + " bd"); if (x.lpTotalDecimalBath) bits.push(x.lpTotalDecimalBath + " ba"); if (x.lpSqft) bits.push(Number(x.lpSqft).toLocaleString("en-US") + " sqft");
+      return '<a class=hm target=_blank rel=noopener href="/home-search/listings/' + esc(encodeURIComponent(x.lpListingSlug)) + '"><span class=hp>' + (ph ? '<img loading=lazy alt="" src="' + esc(ph) + '">' : "") + '</span><span class=hd><b>$' + Number(x.listPrice).toLocaleString("en-US") + '</b><span>' + esc(bits.join(" \u00b7 ")) + '</span><span>' + esc(x.lpShowAddress === false ? x.city : x.lpDisplayAddress) + '</span><small>Listed by ' + esc(x.listOfficeName) + ' \u00b7 MLS # ' + esc(x.listingId) + ' <img class=br alt="Broker Reciprocity" src="https://res.cloudinary.com/luxuryp/images/f_auto,q_auto/naxb72lsnxoqc6sje06l/broker-reciprocity2"></small></span></a>';
+    }).join("") +
+    '<a class="link ha" target=_blank rel=noopener href="' + esc(searchLink(c, homes)) + '">See everything for sale in ' + esc(c.name) + ' \u2192</a></div>';
+}
+
 // ---------- community map ----------
 function mapWidget(root, host, d) {
   var s = { region: "all", type: "all", price: "any", builder: "all", soon: true, sel: host.getAttribute("data-select") || null };
@@ -126,6 +188,7 @@ function mapWidget(root, host, d) {
       '<div class=chips>' + sel.types.map(function (t) { return "<span>" + esc(T[t] || t) + "</span>"; }).join("") + '</div>' +
       (sel.models ? '<div style="font-size:14px;color:#33414C"><b style="font-weight:600">Models:</b> ' + esc(sel.models) + '</div>' : "") +
       '<p>' + esc(sel.note) + '</p>' +
+      '<div data-homes="' + sel.id + '"><div class=hs><p class=hn>Checking for homes for sale\u2026</p></div></div>' +
       '<div class=ctas><button type=button class=btn data-act=info>' + (sel.soon ? "GET ON THE INTEREST LIST" : "GET INCENTIVES &amp; LOT MAP") + '</button>' + (sel.page ? '<a class=link href="' + esc(sel.page) + '">See models &amp; pricing</a>' : '<button type=button class=link data-act=tour>Tour with us</button>') + '</div></article>'
     ) : '<div class=hint><b>Tap any pin to see the details</b><p>Or pick a community from the list. Every pin is a community we can tour with you.</p></div>';
     body.innerHTML =
@@ -138,7 +201,13 @@ function mapWidget(root, host, d) {
       '</div><div class=wrap><div class=mapcol><div class=map>' + BASEMAP + pins +
       '<div class=legend><span><i class=lg></i>Now selling</span><span><i class="lg o"></i>Coming soon</span><span style="color:#5B6670">A few pins show the town, not the exact site</span></div></div></div>' +
       '<aside>' + detail + '<div class=list><div class=scroll>' + (rows || '<div class=none>Nothing matches that mix yet. Join the watchlist below and we\'ll tell you when something does.</div>') + '</div><div class="fade' + (items.length < 8 ? " hide" : "") + '">SCROLL FOR MORE ↓</div></div></aside></div>' +
-      '<p class=fine>Community details come straight from each builder\'s website and are checked every week (last checked ' + esc(fmtDate(d.updated)) + '). Prices are starting prices before lot premiums and options, and incentives change often, so ask us for today\'s numbers. Map: U.S. Census Bureau county outlines, Natural Earth highways.</p>';
+      '<p class=fine>Community details come straight from each builder\'s website and are checked every week (last checked ' + esc(fmtDate(d.updated)) + '). Prices are starting prices before lot premiums and options, and incentives change often, so ask us for today\'s numbers. Map: U.S. Census Bureau county outlines, Natural Earth highways.</p>' +
+      '<p class=fine>Homes for sale: the data relating to real estate for sale on this website comes in part from the Broker Reciprocity\u2120 Program of Midwest Real Estate Data LLC (MRED). Listings held by brokerage firms other than Chris Grano Home Specialists are marked with the Broker Reciprocity\u2120 logo, and detailed information about them includes the name of the listing brokers. Based on information submitted to MRED as of ' + esc(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })) + '. All data is obtained from various sources and has not been, and will not be, verified by broker or MRED. All information should be independently reviewed and verified for accuracy. Properties may or may not be listed by the office/agent presenting the information. IDX information is provided exclusively for consumers\u2019 personal, non-commercial use and may not be used for any purpose other than to identify prospective properties consumers may be interested in purchasing. Data is deemed reliable but is not guaranteed by MRED.</p>';
+    if (sel) fillHomes(sel);
+  }
+  function fillHomes(c) {
+    var put = function (h) { var el = body.querySelector('[data-homes="' + c.id + '"]'); if (el) el.innerHTML = h; };
+    homesFor(c, d.list).then(function (homes) { put(homesHtml(c, homes)); }, function () { put(""); });
   }
   body.addEventListener("click", function (e) {
     var b = e.target.closest("button,a"); if (!b) return;

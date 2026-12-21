@@ -38,6 +38,16 @@ aside{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .price{display:flex;align-items:baseline;gap:8px;margin-top:6px}.price b{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:4px 10px;background:#F3ECDF;border-radius:999px;font-size:12px;font-weight:600;color:#4A3A1E}
 .card p{margin:2px 0 0;font-size:15px;line-height:1.6;color:#33414C}
+.hs{margin-top:8px;padding-top:14px;border-top:1px solid #F0EAE0;display:flex;flex-direction:column;gap:10px}
+.hh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hc{font-size:13px;font-weight:600;color:#5B6670}
+.card p.hn{margin:0;font-size:14px;color:#5B6670}
+.hm{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;padding:8px;margin:0 -8px;border-radius:12px;transition:background .15s}
+.hm:hover{background:#FBF7F0;color:#1E2A33}
+.hp{display:block;height:84px;border-radius:9px;overflow:hidden;background:#F3ECDF}.hp img{width:100%;height:100%;object-fit:cover;display:block}
+.hd{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px;line-height:1.4;color:#33414C}
+.hd b{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;line-height:1.1;color:#1E2A33;font-variant-numeric:lining-nums}
+.hd small{font-size:11px;line-height:1.4;color:#5B6670}.hd .br{height:11px;width:auto;vertical-align:-1px;margin-left:3px}
+.ha{align-self:flex-start}
 .ctas{margin-top:10px;padding-top:14px;border-top:1px solid #F0EAE0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .btn{display:inline-block;padding:12px 18px;background:#1E2A33;color:#fff;border:0;border-radius:999px;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em}
 .btn:hover{color:#fff;background:#2c3c48}
