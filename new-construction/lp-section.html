@@ -14,27 +14,34 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
 .ncp .btn.ghost:hover{border-color:#C9A96E;color:#E2CFA6}
 /* hero */
-.ncp .hero{position:relative;overflow:hidden;background:#1E2A33;color:#fff;padding:clamp(150px,16vw,200px) 0 0}
+.ncp .hero{position:relative;overflow:hidden;background:#1E2A33;color:#fff;padding:148px 0 26px}
 .ncp .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.10) 1px,transparent 1px),linear-gradient(rgba(201,169,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.05) 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px;mask-image:linear-gradient(90deg,transparent 30%,#000 75%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
-.ncp .hero .w{position:relative}
+.ncp .hero .w{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.ncp .hero .tx{flex:1 1 480px;min-width:0}
 .ncp .hero .k{color:#C9A96E}
-.ncp .hero h1{font-size:clamp(52px,7vw,92px);margin-top:18px;max-width:780px}
-.ncp .hero p{font-size:18px;color:#D5DBE0;max-width:600px;margin:22px 0 0}
-.ncp .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.ncp .hero h1{font-size:clamp(36px,4.2vw,54px);margin-top:8px}
+.ncp .hero p{font-size:16px;line-height:1.55;color:#D5DBE0;max-width:620px;margin:10px 0 0}
+.ncp .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
 /* text-first strip */
 .ncp .first{background:#F3ECDF}
 .ncp .first .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-top:20px;padding-bottom:20px}
 .ncp .first p{margin:0;font-size:15.5px}
 .ncp .first p b,.ncp .first p strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
 .ncp .first a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;color:#8A6A35;text-decoration:none;white-space:nowrap}
-/* section nav, along the bottom of the hero */
-.ncp .snav{position:relative;margin-top:clamp(56px,6vw,84px);border-top:1px solid rgba(201,169,110,.35);background:rgba(16,24,30,.45)}
-.ncp .snav .w{display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:20px;padding-bottom:20px}
-.ncp .snav a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;color:#E6EAED;text-decoration:none}
-.ncp .snav a:hover{color:#C9A96E}
-.ncp .blk{padding:clamp(64px,8vw,96px) 0 0;scroll-margin-top:60px}
+/* section nav: sits under the hero, then sticks below the site header (--nc-top is set by new-construction.js) */
+.ncp{--nc-top:148px}
+.ncp .snav{position:sticky;top:var(--nc-top);z-index:50;background:#172129;border-top:1px solid rgba(201,169,110,.35);border-bottom:1px solid rgba(201,169,110,.35)}
+.ncp .snav .w{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:56px}
+.ncp .snav .links{display:flex;flex-wrap:wrap;gap:6px 26px}
+.ncp .snav a{font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;color:#E6EAED;text-decoration:none}
+.ncp .snav .links a{padding:8px 0;border-bottom:2px solid transparent}
+.ncp .snav .links a:hover,.ncp .snav .links a.on{color:#E2CFA6;border-bottom-color:#C9A96E}
+.ncp .snav a.go{flex:0 0 auto;padding:10px 18px;border-radius:999px;background:#C9A96E;color:#1E2A33;letter-spacing:.08em;white-space:nowrap}
+.ncp .snav a.go:hover{background:#D7BC88}
+.ncp .snav .tog{display:none}
+.ncp .blk{padding:clamp(64px,8vw,96px) 0 0;scroll-margin-top:calc(var(--nc-top) + 10px)}
 .ncp .blk:last-of-type{padding-bottom:clamp(64px,8vw,96px)}
-.ncp .mount{margin-top:32px;min-height:200px}
+.ncp .mount{margin-top:32px;min-height:200px;scroll-margin-top:calc(var(--nc-top) + 76px)}
 .ncp .note{margin:22px 0 0;font-size:14px;color:#5B6670;max-width:900px}
 /* help cards */
 .ncp .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:36px}
@@ -83,25 +90,37 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 .ncp .cta p{margin:12px 0 0;max-width:620px;color:#D5DBE0}
 .ncp .cta .acts{display:flex;flex-wrap:wrap;gap:12px}
 .ncp .fine{padding:22px 0 30px;font-size:12px;color:#7A848C;text-align:center}
-@media (min-width:1024px){.ncp .hero{padding-top:128px}.ncp .snav{margin-top:56px}}
-@media (max-width:720px){.ncp th,.ncp td{padding:14px}.ncp thead{display:none}.ncp tbody tr{display:block;padding:8px 0}.ncp tbody th,.ncp tbody td{display:block;width:auto}.ncp tbody td:before{display:block;font-family:Montserrat,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:#5B6670;margin-bottom:4px}.ncp tbody td:nth-of-type(1):before{content:"BUILDER'S SALES CONSULTANT"}.ncp tbody td:nth-of-type(2):before{content:"YOUR AGENT (US)";color:#8A6A35}.ncp .snav .w{gap:10px 20px}}
+@media (min-width:1024px){.ncp .hero{padding-top:172px}}
+@media (max-width:1099px){.ncp .snav .w{position:relative;min-height:54px}
+.ncp .snav .tog{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 0;background:none;border:0;cursor:pointer;color:#fff;font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-align:left}
+.ncp .snav .tog:after{content:"";flex:0 0 auto;width:8px;height:8px;margin-top:-4px;border-right:2px solid #C9A96E;border-bottom:2px solid #C9A96E;transform:rotate(45deg);transition:transform .2s}
+.ncp .snav.open .tog:after{transform:rotate(225deg);margin-top:4px}
+.ncp .snav.js .links{display:none}
+.ncp .snav.js.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - var(--nc-top) - 70px);overflow:auto;background:#172129;padding:4px clamp(20px,4vw,48px) 12px;border-bottom:1px solid rgba(201,169,110,.35);box-shadow:0 18px 30px rgba(0,0,0,.28)}
+.ncp .snav.js .links a{padding:12px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ncp .snav.js .links a:last-child{border-bottom:0}}
+@media (max-width:720px){.ncp th,.ncp td{padding:14px}.ncp thead{display:none}.ncp tbody tr{display:block;padding:8px 0}.ncp tbody th,.ncp tbody td{display:block;width:auto}.ncp tbody td:before{display:block;font-family:Montserrat,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:#5B6670;margin-bottom:4px}.ncp tbody td:nth-of-type(1):before{content:"BUILDER'S SALES CONSULTANT"}.ncp tbody td:nth-of-type(2):before{content:"YOUR AGENT (US)";color:#8A6A35}}
+@media (max-width:720px){.ncp{--nc-top:124px}.ncp .hero{padding:146px 0 24px}.ncp .hero .k{font-size:11px;letter-spacing:.14em}.ncp .hero h1{white-space:nowrap;font-size:clamp(30px,9.6vw,44px)}.ncp .hero p{font-size:15px}.ncp .hero .acts{width:100%;gap:10px}.ncp .hero .acts .btn{flex:1 1 0;padding:14px 10px;text-align:center;font-size:11px;letter-spacing:.06em;white-space:nowrap}.ncp .blk{padding-top:52px}.ncp .mount{margin-top:22px}}
 </style>
 <div class="ncp">
   <header class="hero">
     <div class="w">
-      <div class="k">New construction · Chicago suburbs</div>
-      <h1>Build new. Buy smarter.</h1>
-      <p>Every builder, community and model we're tracking across the Chicago suburbs, plus the advice the model-home sales team won't give you. We represent you, not the builder.</p>
-      <div class="acts"><a class="btn" href="#communities">Browse communities →</a><a class="btn ghost" href="sms:+16308646449">Talk to us before you visit a model</a></div>
+      <div class="tx">
+        <div class="k">New construction · Chicago suburbs</div>
+        <h1>Build new. Buy smarter.</h1>
+        <p>Every builder, community and model we're tracking, plus the advice the model-home sales team won't give you. We represent you, not the builder.</p>
+      </div>
+      <div class="acts"><a class="btn" href="#plan-visit">Plan a model visit</a><a class="btn ghost" href="#communities">Browse the map</a></div>
     </div>
-    <nav class="snav" aria-label="On this page"><div class="w">
-      <a href="#communities">COMMUNITIES</a><a href="#coming-soon">COMING SOON</a><a href="#builders">BUILDERS</a><a href="#how-we-help">HOW WE HELP</a><a href="#why-agent">WHY AN AGENT</a><a href="#process">OUR PROCESS</a><a href="#faq">FAQ</a>
-    </div></nav>
   </header>
+  <nav class="snav" aria-label="On this page"><div class="w">
+    <div class="links"><a href="#communities">COMMUNITIES</a><a href="#coming-soon">COMING SOON</a><a href="#builders">BUILDERS</a><a href="#how-we-help">HOW WE HELP</a><a href="#why-agent">WHY AN AGENT</a><a href="#process">OUR PROCESS</a><a href="#faq">FAQ</a></div>
+    <a class="go" href="#plan-visit">PLAN A VISIT</a>
+  </div></nav>
 
-  <div class="first"><div class="w">
-    <p><b>Visiting a model this weekend?</b> Text us first. Many builders only honor your own agent if we're registered on your very first visit.</p>
-    <a href="sms:+16308646449">TEXT (630) 864-6449 →</a>
+  <div class="first" id="plan-visit"><div class="w">
+    <p><b>Visiting a model this weekend?</b> Tell us first. Many builders only honor your own agent if we're registered on your very first visit.</p>
+    <a href="#plan-visit">PLAN MY VISIT →</a>
   </div></div>
 
   <section class="blk" id="communities"><div class="w">
@@ -190,7 +209,7 @@ section:has(.ncp) > div,section:has(.ncp) [class*="container"]{max-width:none!im
 
   <div class="cta"><div class="w">
     <div><div class="k">Thinking about building?</div><h2>Let's talk before your first model visit.</h2><p>Tell us your towns, budget and timing. We'll send back a short list of communities, today's incentives and the questions to ask.</p></div>
-    <div class="acts"><a class="btn" href="tel:+16308646449">Call (630) 864-6449</a><a class="btn ghost" href="sms:+16308646449">Text us</a></div>
+    <div class="acts"><a class="btn" href="#plan-visit">Plan a model visit</a><a class="btn ghost" href="tel:+16308646449">Call (630) 864-6449</a></div>
   </div></div>
   <p class="fine w">Builder names are trademarks of their owners; we are not affiliated with any builder. Prices, incentives and availability change and are not guaranteed.</p>
 </div>
