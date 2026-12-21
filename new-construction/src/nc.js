@@ -115,7 +115,7 @@ function openVisit(root, host, d, pick) {
   var now = new Date(), today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
   var o = {
     intent: "tour", kicker: "PLAN A MODEL VISIT", title: pick ? "Visit " + pick.name : "Which model are you visiting?",
-    text: "Send this before you go. We'll register you with the builder as your agent and set up the visit.",
+    text: "Send this before you go. We'll register you with the builder and set up the visit.",
     button: "REQUEST MY VISIT", hint: "Who's coming with you, price range, must-haves, a home to sell first…",
     done: "Got it. We're on it.", after: "We'll confirm your visit and register you with the builder. Please hold off on going until you hear from us, since many builders only honor your agent if we're registered first.",
     fields:
