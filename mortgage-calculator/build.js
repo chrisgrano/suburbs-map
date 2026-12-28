@@ -15,6 +15,7 @@ section:has(#cgm-root)>div,section:has(#cgm-root) [class*="container"]{max-width
 .cgm header h1{color:#fff!important}
 .cgm .cta h2{color:#fff!important}
 .cgm header,.cgm .cta{text-align:center}
+.cgm header{padding-top:104px}
 .cgm p{margin-top:0}
 .cgm .pills button{width:auto!important}
 `;
