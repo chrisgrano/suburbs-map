@@ -43,3 +43,7 @@ Embed (Luxury Presence: mount points in Custom Content sections, the script in G
 - `communities.json`: one community per line; `status` is coming_soon, pre_sales, grand_opening, model_open, now_selling, final_homes or sold_out (sold_out is hidden). `price` is a number or null; `priceLabel` is what's shown.
 - Community cards list live MLS homes. `homesFor` asks the site's own Luxury Presence home search (`/federation`, not a documented API) for new builds near the pin, and `matchHomes` keeps those whose MLS subdivision matches the community name. If that request fails, the cards show without homes.
 - Edit `new-construction/src/*`, then `node new-construction/build.js`. After pushing, purge `https://purge.jsdelivr.net/gh/chrisgrano/suburbs-map@main/dist/new-construction.js` (and the json).
+
+## Mortgage calculator (chrisgrano.com/mortgage-calculator)
+
+Edit `mortgage-calculator/source.html`, run `node mortgage-calculator/build.js`, commit `dist/mortgage-calculator.js`, then purge it on jsDelivr. The page needs `<div id="cgm-root"></div>` in a Custom Content section and the CG-MC loader block in Global Scripts. The default rates in `source.html` are typed in by hand. Prefill with `?price=&downpct=&rate=&tax=&ins=&hoa=`.
